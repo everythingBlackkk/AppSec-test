@@ -1,4 +1,4 @@
-name: CI - PipeLine
+name: CI - Pipeline
 
 on:
   push:
@@ -9,9 +9,10 @@ on:
 jobs:
   sast:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
       - name: Run SAST Scan (Semgrep)
         run: docker run --rm -v "${PWD}:/src" semgrep/semgrep semgrep scan --config auto --error /src
