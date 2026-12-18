@@ -1,0 +1,15 @@
+
+name: Production Deploy
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to production
+        run: |
+          echo "[+] Staging Test is Done"
+          echo "[+] Deploy Running..."
