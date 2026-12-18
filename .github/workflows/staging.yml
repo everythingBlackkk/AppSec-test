@@ -1,0 +1,30 @@
+
+name: Staging & Sec Gate
+
+on:
+  push:
+    branches: [staging]
+
+jobs:
+  build-and-dast:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build & Run Container
+        run: |
+          docker build -t app-test .
+          docker run -d -p 80:80 --name app app-test
+          sleep 15
+
+      - name: DAST Scan (ZAP)
+        run: docker run --rm --network="host" -v "${PWD}:/zap/wrk:rw" -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://localhost:80 -r report.html || true
+
+      - name: Upload Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sec-report
+          path: report.html
+          if-no-files-found: warn
